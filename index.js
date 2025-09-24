@@ -41,6 +41,18 @@ app.delete("/delete", (req, res)=>{
 
 app.delete("/alunos/del_aluno/:ra", (req, res)=>{
     const ra = req.params.ra
+    const alunoIndex = alunos.findIndex(aluno => aluno.ra == ra)
+    if (alunoIndex === -1) {
+        res.send("Aluno não encontrado")
+    } else {
+        const alunoRemovido = alunos[alunoIndex]
+        alunos.splice(alunoIndex, 1)
+        res.send("Aluno deletado com sucesso")
+    }
+})
+
+/*app.delete("/alunos/del_aluno/:ra", (req, res)=>{
+    const ra = req.params.ra
     let aluno_encontrado = null
     alunos.forEach(aluno =>{
         if (aluno.ra == ra){
@@ -54,7 +66,7 @@ app.delete("/alunos/del_aluno/:ra", (req, res)=>{
     else{
         res.send("Aluno deletado com sucesso")
     }
-})
+})*/
 
 /*
 app.get("/get_aluno/:ra", (req, res)=>{
